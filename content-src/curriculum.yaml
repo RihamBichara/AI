@@ -1,0 +1,277 @@
+# AI Engineering Academy — curriculum map.
+# Stages 2+ are the roadmap outline; edit titles freely. Only Stage 1 is implemented.
+
+academy:
+  title: AI Engineering Academy
+  learner: Riham
+
+roadmap:
+  - id: 1
+    title: Programming & Software Engineering Foundations
+    summary: Python mastery plus the engineering habits every later stage relies on.
+  - id: 2
+    title: Mathematics & Data Foundations for AI
+    summary: Linear algebra, probability, statistics, NumPy, pandas and data wrangling.
+  - id: 3
+    title: Machine Learning Fundamentals
+    summary: Supervised and unsupervised learning, evaluation, scikit-learn, feature engineering.
+  - id: 4
+    title: Deep Learning
+    summary: Neural networks, backpropagation, PyTorch, CNNs, sequence models, transformers.
+  - id: 5
+    title: Large Language Models & Prompt Engineering
+    summary: How LLMs work, tokenization, prompting, structured outputs, LLM APIs.
+  - id: 6
+    title: Retrieval, Embeddings & Knowledge Systems
+    summary: Embeddings, vector databases, RAG pipelines, evaluation of retrieval.
+  - id: 7
+    title: AI Agents & Tool Use
+    summary: Function calling, agent loops, planning, memory, multi-agent systems.
+  - id: 8
+    title: Production AI Systems (LLMOps & Deployment)
+    summary: APIs with FastAPI, containers, cloud deployment, monitoring, cost and safety.
+  - id: 9
+    title: Capstone & Portfolio
+    summary: An end-to-end AI product, documented and deployed.
+
+stage1:
+  id: 1
+  title: Programming & Software Engineering Foundations
+  objective: >-
+    Go from understanding programming concepts academically to being a confident Python
+    developer with strong software-engineering fundamentals, able to independently design,
+    write, debug, test and maintain real-world applications.
+  passMark: 80
+  parts:
+    - id: p1
+      title: "Part 1 · Python Programming"
+      modules: [m01, m02, m03, m04, m05, m06]
+    - id: p2
+      title: "Part 2 · Software Engineering Fundamentals"
+      modules: [m07, m08, m09, m10]
+    - id: p3
+      title: "Part 3 · Software Engineering Practices"
+      modules: [m11, m12]
+  modules:
+    - id: m01
+      num: 1
+      title: Python Fundamentals
+      outcome: Write small Python programs without relying on tutorials.
+      lessons:
+        - {id: m01-l01, title: "How Python Runs Your Code", covers: "Topics 1–2: how Python works; the interpreter and execution model"}
+        - {id: m01-l02, title: "Variables and Assignment", covers: "Topic 3"}
+        - {id: m01-l03, title: "Objects, References and Memory", covers: "Topic 4"}
+        - {id: m01-l04, title: "Primitive Types: int, float, bool, str", covers: "Topics 5–6"}
+        - {id: m01-l05, title: "Type Conversion and Type Checking", covers: "Topic 7"}
+        - {id: m01-l06, title: "Mutable vs Immutable Objects", covers: "Topic 8"}
+        - {id: m01-l07, title: "Operators and Expressions", covers: "Topic 9"}
+        - {id: m01-l08, title: "Conditional Statements", covers: "Topic 10"}
+        - {id: m01-l09, title: "Loops: for and while", covers: "Topic 11"}
+        - {id: m01-l10, title: "break, continue and pass", covers: "Topic 12"}
+        - {id: m01-l11, title: "String Manipulation and Formatting", covers: "Topic 13"}
+        - {id: m01-l12, title: "Lists and Tuples", covers: "Topic 14"}
+        - {id: m01-l13, title: "Dictionaries and Sets", covers: "Topic 15"}
+        - {id: m01-l14, title: "Indexing and Slicing", covers: "Topic 16"}
+        - {id: m01-l15, title: "List and Dictionary Comprehensions", covers: "Topic 17"}
+        - {id: m01-l16, title: "Unpacking and Iterable Operations", covers: "Topic 18"}
+    - id: m02
+      num: 2
+      title: Functions & Program Structure
+      outcome: Build a modular Python application.
+      lessons:
+        - {id: m02-l01, title: "Defining and Calling Functions"}
+        - {id: m02-l02, title: "Parameters, Arguments, Positional and Keyword Arguments"}
+        - {id: m02-l03, title: "Default Arguments"}
+        - {id: m02-l04, title: "*args and **kwargs"}
+        - {id: m02-l05, title: "Return Values"}
+        - {id: m02-l06, title: "Local and Global Scope"}
+        - {id: m02-l07, title: "The LEGB Rule"}
+        - {id: m02-l08, title: "First-Class Functions"}
+        - {id: m02-l09, title: "Lambda Functions"}
+        - {id: m02-l10, title: "Higher-Order Functions"}
+        - {id: m02-l11, title: "Closures"}
+        - {id: m02-l12, title: "Recursion"}
+        - {id: m02-l13, title: "Modules and Imports"}
+        - {id: m02-l14, title: "Packages and Package Structure"}
+        - {id: m02-l15, title: "The __name__ == \"__main__\" Pattern"}
+        - {id: m02-l16, title: "Exploring the Standard Library"}
+        - {id: m02-l17, title: "Organizing Code into Reusable Components"}
+    - id: m03
+      num: 3
+      title: Object-Oriented Programming
+      outcome: Build a small object-oriented application with multiple interacting classes.
+      lessons:
+        - {id: m03-l01, title: "What Problem Does OOP Solve?"}
+        - {id: m03-l02, title: "Classes and Objects"}
+        - {id: m03-l03, title: "Attributes and Methods"}
+        - {id: m03-l04, title: "Instance vs Class Attributes"}
+        - {id: m03-l05, title: "Constructors and __init__"}
+        - {id: m03-l06, title: "self and cls"}
+        - {id: m03-l07, title: "Encapsulation"}
+        - {id: m03-l08, title: "Inheritance"}
+        - {id: m03-l09, title: "Polymorphism"}
+        - {id: m03-l10, title: "Abstraction"}
+        - {id: m03-l11, title: "Composition vs Inheritance"}
+        - {id: m03-l12, title: "Method Overriding"}
+        - {id: m03-l13, title: "Class Methods and Static Methods"}
+        - {id: m03-l14, title: "Properties, Getters and Setters"}
+        - {id: m03-l15, title: "Dunder Methods"}
+        - {id: m03-l16, title: "Dataclasses"}
+        - {id: m03-l17, title: "Abstract Base Classes"}
+        - {id: m03-l18, title: "Object Relationships"}
+        - {id: m03-l19, title: "Introduction to SOLID"}
+    - id: m04
+      num: 4
+      title: Python Intermediate & Advanced Concepts
+      outcome: Write more robust, readable and maintainable Python code.
+      lessons:
+        - {id: m04-l01, title: "Iterables, Iterators and the Iterator Protocol"}
+        - {id: m04-l02, title: "Generators and yield"}
+        - {id: m04-l03, title: "Generator Expressions"}
+        - {id: m04-l04, title: "Decorators and the Closures Behind Them"}
+        - {id: m04-l05, title: "Writing Custom Decorators"}
+        - {id: m04-l06, title: "Context Managers and the with Statement"}
+        - {id: m04-l07, title: "Creating Custom Context Managers"}
+        - {id: m04-l08, title: "Exception Handling"}
+        - {id: m04-l09, title: "Custom Exceptions and Exception Propagation"}
+        - {id: m04-l10, title: "Type Hints"}
+        - {id: m04-l11, title: "Union, Optional and Generics"}
+        - {id: m04-l12, title: "Protocols and Structural Typing"}
+        - {id: m04-l13, title: "Pydantic Fundamentals"}
+        - {id: m04-l14, title: "Serialization, Deserialization and JSON"}
+        - {id: m04-l15, title: "File Handling and pathlib"}
+        - {id: m04-l16, title: "Logging"}
+        - {id: m04-l17, title: "Debugging"}
+        - {id: m04-l18, title: "Memory Management and Garbage Collection"}
+    - id: m05
+      num: 5
+      title: Asynchronous Python & Concurrency
+      outcome: Choose and apply the right concurrency model, especially for API-heavy AI apps.
+      lessons:
+        - {id: m05-l01, title: "Concurrency vs Parallelism"}
+        - {id: m05-l02, title: "Synchronous vs Asynchronous Execution"}
+        - {id: m05-l03, title: "Blocking vs Non-Blocking Operations"}
+        - {id: m05-l04, title: "Threads and Processes"}
+        - {id: m05-l05, title: "The GIL"}
+        - {id: m05-l06, title: "asyncio, Coroutines, async and await"}
+        - {id: m05-l07, title: "Event Loops"}
+        - {id: m05-l08, title: "Tasks and asyncio.gather"}
+        - {id: m05-l09, title: "Async HTTP Requests"}
+        - {id: m05-l10, title: "Common Async Mistakes"}
+        - {id: m05-l11, title: "Choosing Threading, Multiprocessing or asyncio"}
+    - id: m06
+      num: 6
+      title: Python Development Environment & Project Management
+      outcome: Create a properly structured Python project that can be installed and run independently.
+      lessons:
+        - {id: m06-l01, title: "Installing Python and Managing Versions"}
+        - {id: m06-l02, title: "Virtual Environments and venv"}
+        - {id: m06-l03, title: "pip, requirements.txt and Dependency Management"}
+        - {id: m06-l04, title: "pyproject.toml and Package Installation"}
+        - {id: m06-l05, title: "Python Project Structure"}
+        - {id: m06-l06, title: "Environment Variables and .env Files"}
+        - {id: m06-l07, title: "Configuration Management"}
+        - {id: m06-l08, title: "Packaging Fundamentals"}
+        - {id: m06-l09, title: "Reproducible Environments"}
+    - id: m07
+      num: 7
+      title: Data Structures & Algorithms
+      outcome: Choose the right data structure and algorithm for a practical engineering problem.
+      lessons:
+        - {id: m07-l01, title: "What Are Data Structures?"}
+        - {id: m07-l02, title: "Time and Space Complexity, Big O"}
+        - {id: m07-l03, title: "Arrays and Dynamic Arrays"}
+        - {id: m07-l04, title: "Linked Lists"}
+        - {id: m07-l05, title: "Stacks"}
+        - {id: m07-l06, title: "Queues"}
+        - {id: m07-l07, title: "Hash Tables, Dictionaries and Sets"}
+        - {id: m07-l08, title: "Trees"}
+        - {id: m07-l09, title: "Binary Search Trees"}
+        - {id: m07-l10, title: "Heaps and Priority Queues"}
+        - {id: m07-l11, title: "Graph Fundamentals"}
+        - {id: m07-l12, title: "Searching and Binary Search"}
+        - {id: m07-l13, title: "Sorting Algorithms"}
+        - {id: m07-l14, title: "Recursion and Backtracking"}
+        - {id: m07-l15, title: "Choosing Appropriate Data Structures"}
+    - id: m08
+      num: 8
+      title: Git & GitHub
+      outcome: Create and manage a GitHub repository for a Python project using a professional workflow.
+      lessons:
+        - {id: m08-l01, title: "Version Control and What Git Solves"}
+        - {id: m08-l02, title: "Git vs GitHub, Repositories"}
+        - {id: m08-l03, title: "Working Directory, Staging Area and Repository"}
+        - {id: m08-l04, title: "init, add, commit, status, log"}
+        - {id: m08-l05, title: "Branches"}
+        - {id: m08-l06, title: "Merging and Merge Conflicts"}
+        - {id: m08-l07, title: "Rebasing Fundamentals"}
+        - {id: m08-l08, title: "Remotes, Push and Pull"}
+        - {id: m08-l09, title: "Pull Requests and Collaborative Workflows"}
+        - {id: m08-l10, title: ".gitignore and Commit Conventions"}
+    - id: m09
+      num: 9
+      title: Linux & Command Line
+      outcome: Work comfortably and safely in a terminal.
+      lessons:
+        - {id: m09-l01, title: "Operating Systems and Linux Fundamentals"}
+        - {id: m09-l02, title: "Terminal vs Shell"}
+        - {id: m09-l03, title: "The Filesystem Hierarchy and Navigation"}
+        - {id: m09-l04, title: "Working with Files"}
+        - {id: m09-l05, title: "File Permissions"}
+        - {id: m09-l06, title: "Processes"}
+        - {id: m09-l07, title: "Environment Variables in the Shell"}
+        - {id: m09-l08, title: "Pipes, Redirection and Command-Line Utilities"}
+        - {id: m09-l09, title: "Running Python Scripts and Installing Packages"}
+        - {id: m09-l10, title: "Basic Shell Scripting"}
+        - {id: m09-l11, title: "SSH Fundamentals"}
+    - id: m10
+      num: 10
+      title: HTTP, Networking & APIs
+      outcome: Build a Python program that talks to an external REST API, handles errors and processes the data.
+      lessons:
+        - {id: m10-l01, title: "What Happens When You Visit a Website?"}
+        - {id: m10-l02, title: "Client-Server Architecture and How the Internet Works"}
+        - {id: m10-l03, title: "IP Addresses and DNS"}
+        - {id: m10-l04, title: "TCP and UDP"}
+        - {id: m10-l05, title: "HTTP, HTTPS and the Request-Response Lifecycle"}
+        - {id: m10-l06, title: "HTTP Methods and Status Codes"}
+        - {id: m10-l07, title: "Headers, Bodies and JSON"}
+        - {id: m10-l08, title: "REST Architecture and API Design"}
+        - {id: m10-l09, title: "Endpoints, Path and Query Parameters"}
+        - {id: m10-l10, title: "Authentication vs Authorization, API Keys, Bearer Tokens"}
+        - {id: m10-l11, title: "JWT Fundamentals"}
+        - {id: m10-l12, title: "Rate Limiting and Pagination"}
+        - {id: m10-l13, title: "API Error Handling and Documentation"}
+        - {id: m10-l14, title: "Testing APIs with curl and Postman"}
+        - {id: m10-l15, title: "Consuming APIs with requests and httpx"}
+    - id: m11
+      num: 11
+      title: Writing Production-Quality Code
+      outcome: Turn working code into clean, maintainable, reviewable code.
+      lessons:
+        - {id: m11-l01, title: "Clean Code, Readability and Naming"}
+        - {id: m11-l02, title: "Separation of Concerns"}
+        - {id: m11-l03, title: "DRY, KISS and YAGNI"}
+        - {id: m11-l04, title: "SOLID Principles in Practice"}
+        - {id: m11-l05, title: "Code Organization and Modular Architecture"}
+        - {id: m11-l06, title: "Dependency Injection Fundamentals"}
+        - {id: m11-l07, title: "Error Handling Strategies"}
+        - {id: m11-l08, title: "Logging Best Practices"}
+        - {id: m11-l09, title: "Refactoring"}
+        - {id: m11-l10, title: "Code Reviews and Technical Debt"}
+        - {id: m11-l11, title: "Documentation and README Files"}
+    - id: m12
+      num: 12
+      title: Software Testing
+      outcome: Write a complete test suite for a Python application.
+      lessons:
+        - {id: m12-l01, title: "Why Testing Matters"}
+        - {id: m12-l02, title: "Unit, Integration and End-to-End Tests"}
+        - {id: m12-l03, title: "Test Cases and Assertions"}
+        - {id: m12-l04, title: "pytest"}
+        - {id: m12-l05, title: "Fixtures"}
+        - {id: m12-l06, title: "Parameterized Tests"}
+        - {id: m12-l07, title: "Mocking and Test Doubles"}
+        - {id: m12-l08, title: "Testing Exceptions"}
+        - {id: m12-l09, title: "Code Coverage and Regression Testing"}
+        - {id: m12-l10, title: "Test-Driven Development"}
