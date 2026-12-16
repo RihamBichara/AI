@@ -122,8 +122,8 @@ stage1:
         - {id: m03-l19, title: "Introduction to SOLID"}
     - id: m04
       num: 4
-      title: Python Intermediate & Advanced Concepts
-      outcome: Write more robust, readable and maintainable Python code.
+      title: Advanced Python Concepts
+      outcome: Write robust, typed, validated Python that reads and writes real data formats.
       lessons:
         - {id: m04-l01, title: "Iterables, Iterators and the Iterator Protocol"}
         - {id: m04-l02, title: "Generators and yield"}
@@ -137,42 +137,51 @@ stage1:
         - {id: m04-l10, title: "Type Hints"}
         - {id: m04-l11, title: "Union, Optional and Generics"}
         - {id: m04-l12, title: "Protocols and Structural Typing"}
-        - {id: m04-l13, title: "Pydantic Fundamentals"}
-        - {id: m04-l14, title: "Serialization, Deserialization and JSON"}
+        - {id: m04-l20, title: "Static Type Checking with mypy and Pyright", covers: "Added in the Level 1 audit"}
+        - {id: m04-l13, title: "Pydantic Fundamentals: Validation and Serialization"}
+        - {id: m04-l14, title: "Serialization, Deserialization, JSON and JSONL"}
+        - {id: m04-l19, title: "YAML, CSV and XML: Data Interchange Formats", covers: "Added in the Level 1 audit (roadmap branch 7)"}
         - {id: m04-l15, title: "File Handling and pathlib"}
+        - {id: m04-l21, title: "Persisting Data: SQL Fundamentals with sqlite3", covers: "Added in the Level 1 audit"}
         - {id: m04-l16, title: "Logging"}
         - {id: m04-l17, title: "Debugging"}
         - {id: m04-l18, title: "Memory Management and Garbage Collection"}
     - id: m05
       num: 5
-      title: Asynchronous Python & Concurrency
+      title: Concurrency & Asynchronous Python
       outcome: Choose and apply the right concurrency model, especially for API-heavy AI apps.
       lessons:
         - {id: m05-l01, title: "Concurrency vs Parallelism"}
         - {id: m05-l02, title: "Synchronous vs Asynchronous Execution"}
-        - {id: m05-l03, title: "Blocking vs Non-Blocking Operations"}
+        - {id: m05-l03, title: "Blocking vs Non-Blocking; I/O-Bound vs CPU-Bound"}
         - {id: m05-l04, title: "Threads and Processes"}
         - {id: m05-l05, title: "The GIL"}
+        - {id: m05-l12, title: "The threading Module and Thread Pools", covers: "Added in the Level 1 audit"}
+        - {id: m05-l13, title: "The multiprocessing Module and Process Pools", covers: "Added in the Level 1 audit"}
+        - {id: m05-l14, title: "Race Conditions and Thread Safety", covers: "Added in the Level 1 audit"}
         - {id: m05-l06, title: "asyncio, Coroutines, async and await"}
         - {id: m05-l07, title: "Event Loops"}
-        - {id: m05-l08, title: "Tasks and asyncio.gather"}
-        - {id: m05-l09, title: "Async HTTP Requests"}
+        - {id: m05-l08, title: "Tasks, create_task and gather"}
+        - {id: m05-l15, title: "Async Context Managers, Iterators and Generators", covers: "Added in the Level 1 audit"}
+        - {id: m05-l09, title: "Async HTTP Requests with httpx"}
+        - {id: m05-l16, title: "Async Errors, Cancellation and Timeouts", covers: "Added in the Level 1 audit"}
         - {id: m05-l10, title: "Common Async Mistakes"}
         - {id: m05-l11, title: "Choosing Threading, Multiprocessing or asyncio"}
     - id: m06
       num: 6
-      title: Python Development Environment & Project Management
+      title: Python Environments, Dependencies & Packaging
       outcome: Create a properly structured Python project that can be installed and run independently.
       lessons:
-        - {id: m06-l01, title: "Installing Python and Managing Versions"}
+        - {id: m06-l01, title: "Installing Python, Versions and Interpreter Paths"}
         - {id: m06-l02, title: "Virtual Environments and venv"}
-        - {id: m06-l03, title: "pip, requirements.txt and Dependency Management"}
-        - {id: m06-l04, title: "pyproject.toml and Package Installation"}
-        - {id: m06-l05, title: "Python Project Structure"}
+        - {id: m06-l03, title: "pip, requirements.txt and Version Constraints"}
+        - {id: m06-l10, title: "The Python Import System", covers: "Added in the Level 1 audit"}
+        - {id: m06-l05, title: "Python Project and Package Structure"}
+        - {id: m06-l04, title: "pyproject.toml and Editable Installs"}
+        - {id: m06-l08, title: "Packaging and Distribution Fundamentals"}
         - {id: m06-l06, title: "Environment Variables and .env Files"}
         - {id: m06-l07, title: "Configuration Management"}
-        - {id: m06-l08, title: "Packaging Fundamentals"}
-        - {id: m06-l09, title: "Reproducible Environments"}
+        - {id: m06-l09, title: "Reproducible Environments, Dependency Conflicts and uv"}
     - id: m07
       num: 7
       title: Data Structures & Algorithms
@@ -180,16 +189,16 @@ stage1:
       lessons:
         - {id: m07-l01, title: "What Are Data Structures?"}
         - {id: m07-l02, title: "Time and Space Complexity, Big O"}
-        - {id: m07-l03, title: "Arrays and Dynamic Arrays"}
+        - {id: m07-l03, title: "Arrays, Dynamic Arrays and Amortized Cost"}
         - {id: m07-l04, title: "Linked Lists"}
         - {id: m07-l05, title: "Stacks"}
-        - {id: m07-l06, title: "Queues"}
+        - {id: m07-l06, title: "Queues and Deques"}
         - {id: m07-l07, title: "Hash Tables, Dictionaries and Sets"}
-        - {id: m07-l08, title: "Trees"}
+        - {id: m07-l08, title: "Trees and Tree Traversal"}
         - {id: m07-l09, title: "Binary Search Trees"}
         - {id: m07-l10, title: "Heaps and Priority Queues"}
-        - {id: m07-l11, title: "Graph Fundamentals"}
-        - {id: m07-l12, title: "Searching and Binary Search"}
+        - {id: m07-l11, title: "Graphs, BFS and DFS"}
+        - {id: m07-l12, title: "Linear Search and Binary Search"}
         - {id: m07-l13, title: "Sorting Algorithms"}
         - {id: m07-l14, title: "Recursion and Backtracking"}
         - {id: m07-l15, title: "Choosing Appropriate Data Structures"}
@@ -201,58 +210,66 @@ stage1:
         - {id: m08-l01, title: "Version Control and What Git Solves"}
         - {id: m08-l02, title: "Git vs GitHub, Repositories"}
         - {id: m08-l03, title: "Working Directory, Staging Area and Repository"}
-        - {id: m08-l04, title: "init, add, commit, status, log"}
+        - {id: m08-l04, title: "init, add, commit, status, log and diff"}
         - {id: m08-l05, title: "Branches"}
         - {id: m08-l06, title: "Merging and Merge Conflicts"}
         - {id: m08-l07, title: "Rebasing Fundamentals"}
-        - {id: m08-l08, title: "Remotes, Push and Pull"}
+        - {id: m08-l08, title: "Remotes: clone, fetch, pull and push"}
         - {id: m08-l09, title: "Pull Requests and Collaborative Workflows"}
         - {id: m08-l10, title: ".gitignore and Commit Conventions"}
+        - {id: m08-l11, title: "Undoing Changes Safely: restore, revert and reset", covers: "Added in the Level 1 audit"}
+        - {id: m08-l12, title: "git stash and Solving Real Git Problems", covers: "Added in the Level 1 audit"}
     - id: m09
       num: 9
-      title: Linux & Command Line
+      title: Operating Systems & Linux Fundamentals
       outcome: Work comfortably and safely in a terminal.
       lessons:
         - {id: m09-l01, title: "Operating Systems and Linux Fundamentals"}
-        - {id: m09-l02, title: "Terminal vs Shell"}
-        - {id: m09-l03, title: "The Filesystem Hierarchy and Navigation"}
-        - {id: m09-l04, title: "Working with Files"}
-        - {id: m09-l05, title: "File Permissions"}
-        - {id: m09-l06, title: "Processes"}
+        - {id: m09-l02, title: "Terminal, Shell and Command-Line Interfaces"}
+        - {id: m09-l03, title: "The Filesystem Hierarchy, Paths and Navigation"}
+        - {id: m09-l04, title: "Creating, Copying, Moving, Reading and Editing Files"}
+        - {id: m09-l05, title: "File Permissions, chmod and chown"}
+        - {id: m09-l06, title: "Processes and Process Management"}
         - {id: m09-l07, title: "Environment Variables in the Shell"}
-        - {id: m09-l08, title: "Pipes, Redirection and Command-Line Utilities"}
-        - {id: m09-l09, title: "Running Python Scripts and Installing Packages"}
-        - {id: m09-l10, title: "Basic Shell Scripting"}
+        - {id: m09-l08, title: "Pipes and Input/Output Redirection"}
+        - {id: m09-l12, title: "Command-Line Utilities: grep, find and curl", covers: "Added in the Level 1 audit"}
+        - {id: m09-l09, title: "Running Python Scripts and Package Managers"}
+        - {id: m09-l10, title: "Basic Bash Scripting"}
         - {id: m09-l11, title: "SSH Fundamentals"}
     - id: m10
       num: 10
-      title: HTTP, Networking & APIs
+      title: HTTP, Networking & REST APIs
       outcome: Build a Python program that talks to an external REST API, handles errors and processes the data.
       lessons:
         - {id: m10-l01, title: "What Happens When You Visit a Website?"}
         - {id: m10-l02, title: "Client-Server Architecture and How the Internet Works"}
-        - {id: m10-l03, title: "IP Addresses and DNS"}
-        - {id: m10-l04, title: "TCP and UDP"}
-        - {id: m10-l05, title: "HTTP, HTTPS and the Request-Response Lifecycle"}
+        - {id: m10-l03, title: "IP Addresses, Public vs Private, and DNS"}
+        - {id: m10-l04, title: "Ports, TCP and UDP"}
+        - {id: m10-l05, title: "HTTP, HTTPS, TLS and the Request-Response Lifecycle"}
         - {id: m10-l06, title: "HTTP Methods and Status Codes"}
-        - {id: m10-l07, title: "Headers, Bodies and JSON"}
-        - {id: m10-l08, title: "REST Architecture and API Design"}
-        - {id: m10-l09, title: "Endpoints, Path and Query Parameters"}
+        - {id: m10-l07, title: "Headers, Bodies, Content Types and JSON"}
+        - {id: m10-l16, title: "Cookies and Sessions", covers: "Added in the Level 1 audit"}
+        - {id: m10-l17, title: "Latency, Timeouts, Connection Pooling and Proxies", covers: "Added in the Level 1 audit"}
+        - {id: m10-l18, title: "CORS Fundamentals", covers: "Added in the Level 1 audit"}
+        - {id: m10-l08, title: "What APIs Are and REST Architecture"}
+        - {id: m10-l09, title: "Endpoint Design, Path and Query Parameters"}
         - {id: m10-l10, title: "Authentication vs Authorization, API Keys, Bearer Tokens"}
         - {id: m10-l11, title: "JWT Fundamentals"}
-        - {id: m10-l12, title: "Rate Limiting and Pagination"}
-        - {id: m10-l13, title: "API Error Handling and Documentation"}
+        - {id: m10-l12, title: "Rate Limiting, Pagination, Filtering and Sorting"}
+        - {id: m10-l13, title: "API Errors, Documentation, OpenAPI and Versioning"}
         - {id: m10-l14, title: "Testing APIs with curl and Postman"}
         - {id: m10-l15, title: "Consuming APIs with requests and httpx"}
+        - {id: m10-l19, title: "Resilient API Clients: Retries and Response Validation", covers: "Added in the Level 1 audit"}
     - id: m11
       num: 11
-      title: Writing Production-Quality Code
+      title: Clean Code & Software Engineering Practices
       outcome: Turn working code into clean, maintainable, reviewable code.
       lessons:
         - {id: m11-l01, title: "Clean Code, Readability and Naming"}
         - {id: m11-l02, title: "Separation of Concerns"}
         - {id: m11-l03, title: "DRY, KISS and YAGNI"}
-        - {id: m11-l04, title: "SOLID Principles in Practice"}
+        - {id: m11-l04, title: "SOLID in Practice: Single Responsibility and Open/Closed"}
+        - {id: m11-l12, title: "SOLID in Practice: Liskov, Interface Segregation and Dependency Inversion", covers: "Added in the Level 1 audit"}
         - {id: m11-l05, title: "Code Organization and Modular Architecture"}
         - {id: m11-l06, title: "Dependency Injection Fundamentals"}
         - {id: m11-l07, title: "Error Handling Strategies"}
@@ -260,18 +277,22 @@ stage1:
         - {id: m11-l09, title: "Refactoring"}
         - {id: m11-l10, title: "Code Reviews and Technical Debt"}
         - {id: m11-l11, title: "Documentation and README Files"}
+        - {id: m11-l13, title: "Maintainable Code and Avoiding Overengineering", covers: "Added in the Level 1 audit"}
     - id: m12
       num: 12
-      title: Software Testing
-      outcome: Write a complete test suite for a Python application.
+      title: Software Testing with Python
+      outcome: Write a complete, maintainable test suite for a Python application.
       lessons:
         - {id: m12-l01, title: "Why Testing Matters"}
         - {id: m12-l02, title: "Unit, Integration and End-to-End Tests"}
         - {id: m12-l03, title: "Test Cases and Assertions"}
-        - {id: m12-l04, title: "pytest"}
-        - {id: m12-l05, title: "Fixtures"}
+        - {id: m12-l04, title: "pytest: Discovery and Test Functions"}
+        - {id: m12-l05, title: "Fixtures and Fixture Scopes"}
         - {id: m12-l06, title: "Parameterized Tests"}
-        - {id: m12-l07, title: "Mocking and Test Doubles"}
+        - {id: m12-l07, title: "Mocking, Mock Objects and Test Doubles"}
+        - {id: m12-l11, title: "monkeypatch and Testing API Requests", covers: "Added in the Level 1 audit"}
         - {id: m12-l08, title: "Testing Exceptions"}
+        - {id: m12-l12, title: "Testing Asynchronous Code", covers: "Added in the Level 1 audit"}
         - {id: m12-l09, title: "Code Coverage and Regression Testing"}
         - {id: m12-l10, title: "Test-Driven Development"}
+        - {id: m12-l13, title: "Edge Cases and Maintainable Test Suites", covers: "Added in the Level 1 audit"}

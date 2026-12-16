@@ -71,7 +71,9 @@ def main(filters):
                         "import linecache\n"
                         "linecache.cache['<your code>'] = (len(_sol), None, _sol.splitlines(True), '<your code>')\n"
                         "exec(compile(_sol, '<your code>', 'exec'), _g)\n"
-                        f"exec({check!r}, _g)\n"
+                        f"_chk = {check!r}\n"
+                        "linecache.cache['<checks>'] = (len(_chk), None, _chk.splitlines(True), '<checks>')\n"
+                        "exec(compile(_chk, '<checks>', 'exec'), _g)\n"
                         "print('__CHECK_OK__')\n")
             total += 1
             rc, out = run(program(False))
