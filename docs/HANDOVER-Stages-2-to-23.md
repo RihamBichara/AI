@@ -181,16 +181,33 @@ Stage 1 has two parallel structures over the same lessons:
    - `extra: true` marks topics added beyond the roadmap; the UI labels them "Additional topic".
    - **Every lesson appears exactly once.** `build.py` enforces this and prints `topics: N groups, M lessons placed`.
    - **Learning order** (prev/next buttons, "Recommended next") follows the topic tree, not module order.
-2. **Modules (assessment units)** in `stage1.modules`. These hold the lesson IDs, the per-module bundles (`data/stage1/mXX.js`) and the module exams. The UI lists them under "Module exams". Each lesson shows a "Module N exam" badge, and each topic page shows the modules that assess it.
+2. **Modules (internal exam units)** in `stage1.modules`. These hold the lesson IDs, the per-module bundles (`data/stage1/mXX.js`) and the exams. **The learner never sees "modules".** Each exam is shown as a **part exam at the end of its top-level topic**, declared on that topic:
+   ```yaml
+   - id: t-python
+     title: "Python"
+     exams:
+       - {module: m01, title: "Python Exam 1: Python Fundamentals", short: "Python 1"}
+       # ... through m06
+   - id: t-rest
+     title: "REST APIs"
+     exams:
+       - {module: m10, title: "HTTP, Networking & REST APIs Exam", short: "HTTP & REST"}
+   ```
+   - A topic without its own exam (e.g. HTTP & Networking, JSON/YAML) shows "Assessed in: <exam>". The app finds the exam from its lessons' modules.
+   - Lessons show a "✎ <short> exam" badge.
+   - Project badges read "After Python 1–2, DSA". Ranges are collapsed, and a project that needs every exam reads "After all part exams".
+   - Riham explicitly rejected a separate "Module exams" section on 18 Dec 2026. Don't bring it back.
 
 **UI in `app/app.js`:**
 
 | Piece | What it does |
 |---|---|
 | `topicById`, `seq`, `topicPath()`, `topicLessons()`, `topicStats()`, `lessonPlace()` | Topic helpers |
-| `renderSidebar` | Draws the nested topic tree with done/total counts, then a "Module exams" group |
-| `viewStage` | Python-style parents get their own section of subtopic cards; then "Core topics"; then "Additional topics"; then module exams; then projects; then the final exam |
-| `#/topic/<id>` → `viewTopic` | Progress, subtopic cards, lesson list, and "Assessed in" modules |
+| `examInfo`, `examTitle()`, `examShort()`, `examTopicFor()`, `afterLabel()` | Exam helpers |
+| `renderSidebar` | Draws the nested topic tree with done/total counts; each top-level topic ends with its exam link(s) |
+| `viewStage` | One section per top-level topic: topic or subtopic cards, then its part exam card(s) (for parents with subtopics, under a "✎ Python exams" sub-heading); then projects; then the final exam |
+| `#/topic/<id>` → `viewTopic` | Progress, subtopic cards, lesson list, and "Exams for this part" / "Assessed in" |
+| Exam pages | Breadcrumbs go through the owning topic |
 | `viewLockedStage` | Shows "What this stage covers" from `roadmap[].topics` |
 
 The roadmap entries carry `topics` (title plus optional `children` strings), generated from Riham's roadmap text.
@@ -199,7 +216,7 @@ The roadmap entries carry `topics` (title plus optional `children` strings), gen
 - Make the topic tree first, copying Appendix A, with one leaf topic per roadmap leaf.
 - Lessons go under leaves.
 - Group lessons into modules of roughly 8–20 lessons that follow the tree. A module usually equals one top-level topic, or a few small adjacent ones.
-- One module = one bundle file = one exam.
+- One module = one bundle file = one exam, attached with `exams:` to the top-level topic it ends. Name exams after the part ("Linear Algebra Exam"), never "Module N".
 
 ---
 

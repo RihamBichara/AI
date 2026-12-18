@@ -400,6 +400,13 @@ stage1:
   passMark: 80
   topics:
     - id: t-python
+      exams:
+        - {module: m01, title: "Python Exam 1: Python Fundamentals", short: "Python 1"}
+        - {module: m02, title: "Python Exam 2: Functions & Program Structure", short: "Python 2"}
+        - {module: m03, title: "Python Exam 3: Object-Oriented Programming", short: "Python 3"}
+        - {module: m04, title: "Python Exam 4: Advanced Python Concepts", short: "Python 4"}
+        - {module: m05, title: "Python Exam 5: Concurrency & Asynchronous Python", short: "Python 5"}
+        - {module: m06, title: "Python Exam 6: Environments, Dependencies & Packaging", short: "Python 6"}
       title: "Python"
       children:
         - id: t-python-variables
@@ -434,28 +441,40 @@ stage1:
           extra: true
           lessons: [m04-l15, m04-l16, m04-l17, m04-l18]
     - id: t-dsa
+      exams:
+        - {module: m07, title: "Data Structures & Algorithms Exam", short: "DSA"}
       title: "Data Structures & Algorithms"
       lessons: [m07-l01, m07-l02, m07-l03, m07-l04, m07-l05, m07-l06, m07-l07, m07-l08, m07-l09, m07-l10, m07-l11, m07-l12, m07-l13, m07-l14, m07-l15]
     - id: t-git
+      exams:
+        - {module: m08, title: "Git & GitHub Exam", short: "Git"}
       title: "Git & GitHub"
       lessons: [m08-l01, m08-l02, m08-l03, m08-l04, m08-l05, m08-l06, m08-l07, m08-l08, m08-l09, m08-l10, m08-l11, m08-l12]
     - id: t-linux
+      exams:
+        - {module: m09, title: "Linux & Command Line Exam", short: "Linux"}
       title: "Linux & Command Line"
       lessons: [m09-l01, m09-l02, m09-l03, m09-l04, m09-l05, m09-l06, m09-l07, m09-l08, m09-l12, m09-l09, m09-l10, m09-l11]
     - id: t-http
       title: "HTTP & Networking Fundamentals"
       lessons: [m10-l01, m10-l02, m10-l03, m10-l04, m10-l05, m10-l06, m10-l07, m10-l16, m10-l17, m10-l18]
     - id: t-rest
+      exams:
+        - {module: m10, title: "HTTP, Networking & REST APIs Exam", short: "HTTP & REST"}
       title: "REST APIs"
       lessons: [m10-l08, m10-l09, m10-l10, m10-l11, m10-l12, m10-l13, m10-l14, m10-l15, m10-l19]
     - id: t-serialization
       title: "JSON, YAML & Serialization"
       lessons: [m04-l14, m04-l19, m04-l21]
     - id: t-cleancode
+      exams:
+        - {module: m11, title: "Clean Code & Software Engineering Exam", short: "Clean Code"}
       title: "Clean Code & Software Engineering Practices"
       extra: true
       lessons: [m11-l01, m11-l02, m11-l03, m11-l04, m11-l12, m11-l05, m11-l06, m11-l07, m11-l08, m11-l09, m11-l10, m11-l11, m11-l13]
     - id: t-testing
+      exams:
+        - {module: m12, title: "Software Testing Exam", short: "Testing"}
       title: "Software Testing with Python"
       extra: true
       lessons: [m12-l01, m12-l02, m12-l03, m12-l04, m12-l05, m12-l06, m12-l07, m12-l11, m12-l08, m12-l12, m12-l09, m12-l10, m12-l13]

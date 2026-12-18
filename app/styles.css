@@ -396,3 +396,9 @@ a.lesson-row:hover { background: var(--surface-2); text-decoration: none; }
 .nav-link.nav-exam .mod-num.done { background: var(--ok-soft); color: var(--ok); }
 .topic-tree { margin: 0; padding-left: 22px; line-height: 1.7; }
 .topic-tree ul { margin: 2px 0 6px; padding-left: 18px; color: var(--muted); }
+.nav-sub a.nav-exam-link { font-weight: 600; color: var(--text); margin-top: 2px; }
+.nav-sub a.nav-exam-link .exam-ic { flex: none; width: 18px; height: 18px; border-radius: 5px; display: inline-grid; place-items: center; font-size: .7rem; background: var(--accent-soft); color: var(--accent-text); }
+.nav-sub a.nav-exam-link .exam-ic.done { background: var(--ok-soft); color: var(--ok); }
+.exam-card { border-style: dashed; }
+.sub-title { font-size: .85rem; margin: 18px 0 10px; color: var(--muted); font-weight: 600; }
+.mod-card .mc-top { gap: 8px; } .mod-card .mc-top .eyebrow { flex: none; } .mod-card .mc-top .badge { white-space: normal; text-align: right; min-width: 0; }

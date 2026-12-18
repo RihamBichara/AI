@@ -41,6 +41,16 @@
     const ls = topicLessons(t); const done = ls.filter(lessonComplete).length;
     return { total: ls.length, done, pct: ls.length ? Math.round((done / ls.length) * 100) : 0, complete: ls.length > 0 && done === ls.length };
   }
+  // part exams: each module exam is shown at the end of the topic (part) that owns it
+  const examInfo = {};
+  topics.forEach((t) => (t.exams || []).forEach((e) => { examInfo[e.module] = { title: e.title, short: e.short || e.title, topic: t }; }));
+  const examTitle = (mid) => (examInfo[mid] ? examInfo[mid].title : `Module ${moduleById[mid].num} Examination: ${moduleById[mid].title}`);
+  const examShort = (mid) => (examInfo[mid] ? examInfo[mid].short : `M${moduleById[mid].num}`);
+  function examTopicFor(mid) {
+    if (examInfo[mid]) return examInfo[mid].topic;
+    const l = moduleById[mid].lessons.find((x) => topicById[x.topic]);
+    return l ? topicPath(topicById[l.topic])[0] : null;
+  }
   function lessonPlace(l) {
     const t = topicById[l.topic];
     if (!t) return { label: `Module ${moduleById[l.module].num}`, n: l.index + 1, of: moduleById[l.module].lessons.length };
@@ -133,7 +143,7 @@
       const r = P.lessons[l.id];
       if (r && r.quiz.best != null && r.quiz.best < 90) set.set(l.id, `Best quiz score ${r.quiz.best}%`);
     });
-    Object.entries(P.exams).forEach(([mid, e]) => (e.weak || []).forEach((lid) => { if (lessonById[lid]) set.set(lid, `Weak in ${moduleById[mid] ? 'Module ' + moduleById[mid].num : 'exam'} exam`); }));
+    Object.entries(P.exams).forEach(([mid, e]) => (e.weak || []).forEach((lid) => { if (lessonById[lid]) set.set(lid, `Weak in ${moduleById[mid] ? examTitle(mid) : 'an exam'}`); }));
     openMistakes().forEach(([, m]) => { if (m.lesson && lessonById[m.lesson] && !set.has(m.lesson)) set.set(m.lesson, 'Has unresolved mistakes'); });
     return Array.from(set.entries()).map(([id, why]) => ({ lesson: lessonById[id], why }));
   }
@@ -152,7 +162,7 @@
     }
     modules.forEach((m) => {
       const s = moduleStats(m);
-      if (m.examReady && s.done === s.total && !s.examPassed) recs.unshift({ kind: 'exam', title: `Module ${m.num} Examination`, reason: 'All lessons complete. Take the cumulative exam to finish the module.', href: `#/exam/${m.id}` });
+      if (m.examReady && s.done === s.total && !s.examPassed) recs.unshift({ kind: 'exam', title: examTitle(m.id), reason: 'All lessons it covers are complete. Take the exam to finish this part.', href: `#/exam/${m.id}` });
     });
     const om = openMistakes().length;
     if (om >= 3) recs.push({ kind: 'revise', title: 'Practise your mistakes', reason: `${om} incorrect answers are waiting for review in the Revision Center.`, href: '#/revision' });
@@ -163,7 +173,7 @@
     });
     if (!next) {
       const pend = modules.find((m) => !m.lessons.every((l) => l.ready));
-      if (pend) recs.push({ kind: 'pending', title: `Module ${pend.num}: ${pend.title}`, reason: 'Lessons for this module are coming in the next content batch.', href: `#/module/${pend.id}` });
+      if (pend) recs.push({ kind: 'pending', title: pend.title, reason: 'These lessons are coming in the next content batch.', href: examTopicFor(pend.id) ? `#/topic/${examTopicFor(pend.id).id}` : `#/module/${pend.id}` });
     }
     return recs;
   }
@@ -277,7 +287,7 @@
     if (topics.length) {
       const dotCls = (s) => (s === 'done' ? 'done' : s === 'started' ? 'started' : s === 'pending' ? 'locked' : '');
       const activeLesson = view === 'lesson' ? lessonById[arg] : null;
-      const activeTopic = activeLesson ? topicById[activeLesson.topic] : view === 'topic' ? topicById[arg] : null;
+      const activeTopic = activeLesson ? topicById[activeLesson.topic] : view === 'topic' ? topicById[arg] : (view === 'exam' || view === 'module') && moduleById[arg] ? examTopicFor(arg) : null;
       const openIds = new Set(activeTopic ? topicPath(activeTopic).map((t) => t.id) : []);
       const navTopic = (t, num) => {
         const st = topicStats(t);
@@ -289,13 +299,10 @@
           <div class="nav-sub">
             <a href="#/topic/${t.id}" class="${view === 'topic' && arg === t.id ? 'active' : ''}"><span class="dot ${st.complete ? 'done' : ''}" style="border-radius:3px"></span>Topic overview</a>
             ${lessonsHtml}${(t.children || []).map((c) => navTopic(c, null)).join('')}
+            ${(t.exams || []).map((e) => { const m = moduleById[e.module]; const ms = m ? moduleStats(m) : null; return m ? `<a href="#/exam/${m.id}" class="nav-exam-link ${view === 'exam' && arg === m.id ? 'active' : ''} ${m.examReady ? '' : 'disabled'}"><span class="exam-ic ${ms.examPassed ? 'done' : ''}">${ms.examPassed ? '✓' : '✎'}</span>${esc(e.title)}</a>` : ''; }).join('')}
           </div></details>`;
       };
       html += `<div class="nav-group"><div class="nav-label">1 · ${esc(S1.title)}</div>${topics.map((t, i) => navTopic(t, i + 1)).join('')}</div>`;
-      html += `<div class="nav-group"><div class="nav-label">Module exams</div>${modules.map((m) => {
-        const st = moduleStats(m);
-        return `<a class="nav-link nav-exam ${(view === 'module' || view === 'exam') && arg === m.id ? 'active' : ''}" href="#/module/${m.id}"><span class="mod-num ${st.complete ? 'done' : ''}">${m.num}</span>${esc(m.title)}${st.examPassed ? ' <span class="badge ok">✓</span>' : ''}</a>`;
-      }).join('')}</div>`;
       sb.innerHTML = html;
       return;
     }
@@ -357,7 +364,7 @@
         <div class="rm-body"><div class="rm-title">Stage ${st.id}: ${esc(st.title)} ${cur ? `<span class="badge accent">${done ? 'Complete' : 'Current stage'}</span>` : locked ? '<span class="badge">Locked</span>' : ''}</div>
         <div class="rm-sum">${esc(st.summary)}</div>
         ${cur ? `<div style="margin-top:8px;max-width:360px">${bar(ss.pct)}</div><div class="small muted" style="margin-top:4px"><a href="#/stage/1">Open Stage 1 →</a></div>` : ''}
-        ${locked && st.id === 2 ? '<div class="small muted" style="margin-top:4px">Unlocks when Stage 1 requirements are met: all modules, the final exam and all projects.</div>' : ''}
+        ${locked && st.id === 2 ? '<div class="small muted" style="margin-top:4px">Unlocks when Stage 1 requirements are met: all lessons and part exams, the final exam and all projects.</div>' : ''}
         ${!cur ? `<div class="small" style="margin-top:4px"><a href="#/stage/${st.id}">See what this stage covers →</a></div>` : ''}
         </div></li>`;
     }).join('')}</ol>`;
@@ -372,7 +379,7 @@
   function viewStage() {
     const ss = stageStats();
     const reqs = [
-      [ss.modulesComplete === modules.length, `Complete all ${modules.length} modules: every lesson (quiz ≥ ${PASS}% plus all exercises) and every module exam (${ss.modulesComplete}/${modules.length})`],
+      [ss.modulesComplete === modules.length, `Complete every lesson (quiz ≥ ${PASS}% plus all exercises) and pass all ${modules.length} part exams (${ss.modulesComplete}/${modules.length})`],
       [ss.finalPassed, `Pass the Stage 1 comprehensive final exam (≥ ${PASS}%)`],
       [projects.length && ss.projDone === projects.length, `Complete and self-review all projects against their acceptance criteria (${ss.projDone}/${projects.length})`],
     ];
@@ -385,14 +392,14 @@
       ${reqs.map(([met, t]) => `<div class="req ${met ? 'met' : ''}"><span class="ic">${met ? '✓' : ''}</span>${esc(t)}</div>`).join('')}
       ${ss.complete ? '<p><b>Stage 1 is complete. Stage 2 is now unlocked.</b></p>' : ''}</div>`;
     if (topics.length) {
-      topics.filter((t) => t.children && t.children.length).forEach((t) => {
-        html += `<div class="part-title">${topics.indexOf(t) + 1}. ${esc(t.title)}</div><div class="grid grid-2">${t.children.map(topicCard).join('')}</div>`;
+      topics.forEach((t, i) => {
+        const kids = t.children && t.children.length ? t.children : [t];
+        const exams = (t.exams || []).filter((e) => moduleById[e.module]).map((e) => examCard(e.module)).join('');
+        const hasKids = t.children && t.children.length;
+        html += `<div class="part-title">${i + 1}. ${esc(t.title)}${t.extra ? ' <span class="badge">Additional topic</span>' : ''}</div><div class="grid grid-2">${kids.map(topicCard).join('')}${hasKids ? '' : exams}</div>`;
+        if (hasKids && exams) html += `<div class="sub-title">✎ ${esc(t.title)} exams</div><div class="grid grid-2">${exams}</div>`;
+        if (!exams) { const via = [...new Set(topicLessons(t).map((l) => l.module))]; html += `<p class="small muted" style="margin-top:8px">Assessed in: ${via.map((mid) => `<a href="#/exam/${mid}">${esc(examTitle(mid))}</a>`).join(', ')}</p>`; }
       });
-      const core = topics.filter((t) => !(t.children && t.children.length) && !t.extra);
-      const extra = topics.filter((t) => !(t.children && t.children.length) && t.extra);
-      if (core.length) html += `<div class="part-title">Core topics</div><div class="grid grid-2">${core.map(topicCard).join('')}</div>`;
-      if (extra.length) html += `<div class="part-title">Additional topics</div><div class="grid grid-2">${extra.map(topicCard).join('')}</div>`;
-      html += `<div class="part-title">Module examinations</div><p class="small muted" style="margin-top:-6px">Each module exam covers a group of the lessons above. Open a module to see its lessons and take its exam.</p><div class="grid grid-2">${modules.map(moduleCard).join('')}</div>`;
     } else {
       S1.parts.forEach((part) => {
         html += `<div class="part-title">${esc(part.title)}</div><div class="grid grid-2">${part.modules.map((mid) => moduleCard(moduleById[mid])).join('')}</div>`;
@@ -400,8 +407,26 @@
     }
     html += `<div class="part-title">Cumulative Projects</div><div class="grid grid-2">${projects.map(projectCard).join('')}</div>
       <div class="part-title">Stage assessment</div>
-      <a class="card mod-card" href="#/final-exam"><div class="mc-top"><span class="eyebrow" style="margin:0">Final</span>${ss.finalPassed ? '<span class="badge ok">Passed</span>' : '<span class="badge">Locked until all modules are complete</span>'}</div><div class="mc-title">Stage 1 Comprehensive Examination</div><div class="small muted">Python, data structures and algorithms, Git, the command line, HTTP and APIs, software design, and practical coding.</div></a>`;
+      <a class="card mod-card" href="#/final-exam"><div class="mc-top"><span class="eyebrow" style="margin:0">Final</span>${ss.finalPassed ? '<span class="badge ok">Passed</span>' : '<span class="badge">Locked until all part exams are passed</span>'}</div><div class="mc-title">Stage 1 Comprehensive Examination</div><div class="small muted">Python, data structures and algorithms, Git, the command line, HTTP and APIs, software design, and practical coding.</div></a>`;
     render(html, true);
+  }
+  function examCard(mid) {
+    const m = moduleById[mid]; const s = moduleStats(m); const er = P.exams[mid];
+    const status = s.examPassed ? '<span class="badge ok">Passed</span>' : m.examReady ? '<span class="badge accent">Available</span>' : '<span class="badge">Coming next</span>';
+    const sub = `Covers ${s.total} lessons · ${s.done}/${s.total} complete${er && er.best != null ? ` · best ${er.best}%` : ''}`;
+    return `<a class="card mod-card exam-card" href="#/exam/${m.id}"><div class="mc-top"><span class="eyebrow" style="margin:0">✎ Part exam</span>${status}</div>
+      <div class="mc-title">${esc(examTitle(mid))}</div><div class="small muted">${sub}</div>${bar(s.pct, s.complete)}</a>`;
+  }
+  function afterLabel(p) {
+    const after = p.after || [];
+    if (after.length && after.length === modules.length) return 'all part exams';
+    const groups = []; // collapse "Python 1, Python 2, Python 3" into "Python 1–3"
+    [...new Set(after.map(examShort))].forEach((sh) => {
+      const m = /^(.*) (\d+)$/.exec(sh); const last = groups[groups.length - 1];
+      if (m && last && last.base === m[1] && last.to === +m[2] - 1) last.to = +m[2];
+      else groups.push(m ? { base: m[1], from: +m[2], to: +m[2] } : { label: sh });
+    });
+    return groups.map((g) => g.label || (g.from === g.to ? `${g.base} ${g.from}` : `${g.base} ${g.from}–${g.to}`)).join(', ');
   }
   function topicCard(t) {
     const s = topicStats(t);
@@ -416,7 +441,7 @@
       const st = lessonStatus(l); const r = P.lessons[l.id];
       const exDone = r ? (l.exerciseIds || []).filter((e) => r.exercises[e]).length : 0;
       const meta = l.ready ? `${r && r.quiz.best != null ? `<span class="badge ${r.quiz.passed ? 'ok' : 'bad'}">Quiz ${r.quiz.best}%</span>` : '<span class="badge">Quiz –</span>'}<span class="badge ${exDone === (l.exerciseIds || []).length ? 'ok' : ''}">Exercises ${exDone}/${(l.exerciseIds || []).length}</span>` : '<span class="badge">Coming soon</span>';
-      const inner = `<span class="ln ${st === 'done' ? 'done' : st === 'started' ? 'started' : ''}">${st === 'done' ? '✓' : i + 1}</span><span class="lt"><span class="t">${esc(l.title)}</span><span class="s">${l.minutes ? `~${l.minutes} min · ` : ''}Module ${moduleById[l.module].num}</span></span><span class="lm">${meta}</span>`;
+      const inner = `<span class="ln ${st === 'done' ? 'done' : st === 'started' ? 'started' : ''}">${st === 'done' ? '✓' : i + 1}</span><span class="lt"><span class="t">${esc(l.title)}</span><span class="s">${l.minutes ? `~${l.minutes} min` : ''}${l.covers ? `${l.minutes ? ' · ' : ''}${esc(l.covers)}` : ''}</span></span><span class="lm">${meta}</span>`;
       return `<li>${l.ready ? `<a class="lesson-row" href="#/lesson/${l.id}">${inner}</a>` : `<div class="lesson-row pending">${inner}</div>`}</li>`;
     }).join('')}</ul></div>`;
   }
@@ -433,12 +458,12 @@
       <p class="small muted" style="margin-bottom:0">A lesson counts as complete when you pass its quiz with at least ${PASS}% <i>and</i> finish all of its practice exercises.</p></div>`;
     if (t.children && t.children.length) html += `<h2>Subtopics</h2><div class="grid grid-2">${t.children.map(topicCard).join('')}</div>`;
     if (t.lessonObjs.length) html += `<h2>Lessons</h2>${lessonListHtml(t.lessonObjs)}`;
-    html += `<h2>Assessed in</h2><div class="grid grid-2">${mods.map(moduleCard).join('')}</div>`;
+    html += `<h2>${t.exams && t.exams.length ? 'Exams for this part' : 'Assessed in'}</h2><div class="grid grid-2">${(t.exams && t.exams.length ? t.exams.map((e) => e.module) : mods.map((m) => m.id)).filter((mid) => moduleById[mid]).map(examCard).join('')}</div>`;
     render(html);
   }
   function projectCard(p) {
     const s = projectStats(p);
-    return `<a class="card mod-card" href="#/project/${p.id}"><div class="mc-top"><span class="eyebrow" style="margin:0">${esc(p.label || 'Project')}</span>${s.complete ? '<span class="badge ok">Complete</span>' : s.pct ? '<span class="badge accent">In progress</span>' : `<span class="badge">After ${(p.after || []).map((m) => 'M' + moduleById[m].num).join(', ')}</span>`}</div>
+    return `<a class="card mod-card" href="#/project/${p.id}"><div class="mc-top"><span class="eyebrow" style="margin:0">${esc(p.label || 'Project')}</span>${s.complete ? '<span class="badge ok">Complete</span>' : s.pct ? '<span class="badge accent">In progress</span>' : `<span class="badge">After ${esc(afterLabel(p))}</span>`}</div>
       <div class="mc-title">${esc(p.title)}</div><div class="small muted">${esc(p.tagline || '')}</div>${bar(s.pct, s.complete)}</a>`;
   }
 
@@ -471,7 +496,7 @@
   async function viewLesson(lid, sec) {
     const l = lessonById[lid]; if (!l) return notFound();
     const m = moduleById[l.module];
-    if (!l.ready) { render(`<div class="crumbs"><a href="#/module/${m.id}">Module ${m.num}</a></div><h1>${esc(l.title)}</h1><div class="lock-note">⏳ This lesson is part of an upcoming content batch.</div>`); return; }
+    if (!l.ready) { render(`<div class="crumbs"><a href="${topicById[l.topic] ? '#/topic/' + l.topic : '#/module/' + m.id}">${esc(topicById[l.topic] ? topicById[l.topic].title : 'Module ' + m.num)}</a></div><h1>${esc(l.title)}</h1><div class="lock-note">⏳ This lesson is part of an upcoming content batch.</div>`); return; }
     render('<div class="empty">Loading lesson…</div>');
     let bundle;
     try { bundle = await loadModule(m.id); } catch (e) { render(`<div class="empty">Could not load lesson content: ${esc(e.message)}</div>`); return; }
@@ -488,7 +513,7 @@
       : `<a href="#/">Dashboard</a> / <a href="#/module/${m.id}">Module ${m.num}: ${esc(m.title)}</a> / Lesson ${l.index + 1}`;
     let html = `<div class="crumbs">${crumbs}</div>
       <div class="lesson-head"><div class="eyebrow">${esc(pl.label)} · Lesson ${pl.n} of ${pl.of}</div><h1>${esc(L.title)}</h1>
-      <div class="lesson-meta">${L.minutes ? `<span class="badge">~${L.minutes} min</span>` : ''}${L.covers ? `<span class="badge">${esc(L.covers)}</span>` : ''}${pl.topic ? `<a class="badge" href="#/module/${m.id}">Module ${m.num} exam</a>` : ''}<span class="badge" id="lessonStatusBadge"></span></div></div>
+      <div class="lesson-meta">${L.minutes ? `<span class="badge">~${L.minutes} min</span>` : ''}${L.covers ? `<span class="badge">${esc(L.covers)}</span>` : ''}${pl.topic ? `<a class="badge" href="#/exam/${m.id}">✎ ${esc(examShort(m.id))} exam</a>` : ''}<span class="badge" id="lessonStatusBadge"></span></div></div>
       <nav class="section-nav" id="secNav">${secs.map((s, i) => `<a href="#/lesson/${lid}?sec=${s.id}" data-sec="${s.id}">${i + 1}. ${esc(s.title)}</a>`).join('')}</nav>`;
     L.sections.forEach((s, i) => {
       html += `<section class="lsec" id="sec-${s.id}"><h2><span class="num">${i + 1}</span>${esc(s.title)}</h2><div class="prose">${s.html}</div>`;
@@ -497,7 +522,7 @@
     });
     html += `<section class="lsec" id="sec-quiz"><h2><span class="num">${secs.length}</span>Knowledge Check</h2><div id="quizMount"></div></section>
       <div class="card" id="completionCard"></div>
-      <div class="lesson-footer">${prev ? `<a class="btn" href="#/lesson/${prev.id}">← ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="btn ${next.ready ? '' : 'disabled'}" href="${next.ready ? '#/lesson/' + next.id : '#/module/' + next.module}">${esc(next.title)} →</a>` : ''}</div>`;
+      <div class="lesson-footer">${prev ? `<a class="btn" href="#/lesson/${prev.id}">← ${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="btn ${next.ready ? '' : 'disabled'}" href="${next.ready ? '#/lesson/' + next.id : (topicById[next.topic] ? '#/topic/' + next.topic : '#/module/' + next.module)}">${esc(next.title)} →</a>` : ''}</div>`;
     render(html);
     enhanceCode(main);
     window.Widgets.mount(main);
@@ -733,11 +758,12 @@
   /* ---------------------------------------------------------------- exams */
   async function viewExam(mid) {
     const m = moduleById[mid]; if (!m) return notFound();
-    if (!m.examReady) { render(`<div class="crumbs"><a href="#/module/${mid}">Module ${m.num}</a></div><h1>Module ${m.num} Examination</h1><div class="lock-note">⏳ This exam will be published with the module's lessons.</div>`); return; }
+    if (!m.examReady) { render(`<div class="crumbs"><a href="#/stage/1">Stage 1</a></div><h1>${esc(examTitle(mid))}</h1><div class="lock-note">⏳ This exam will be published with the module's lessons.</div>`); return; }
     render('<div class="empty">Loading exam…</div>');
     const bundle = await loadModule(mid);
     const E = bundle.exam;
-    runExam({ E, examId: mid, title: `Module ${m.num} Examination: ${m.title}`, crumbs: `<a href="#/">Dashboard</a> / <a href="#/module/${mid}">Module ${m.num}</a> / Exam` });
+    const et = examTopicFor(mid);
+    runExam({ E, examId: mid, title: examTitle(mid), crumbs: `<a href="#/">Dashboard</a> / <a href="#/stage/1">Stage 1</a> / ${et ? `<a href="#/topic/${et.id}">${esc(et.title)}</a>` : `<a href="#/module/${mid}">Module ${m.num}</a>`} / Exam` });
   }
   function runExam({ E, examId, title, crumbs }) {
     const rec = examRec(examId);
@@ -800,7 +826,7 @@
     if (!S1.finalExamReady || !allDone) {
       render(`<div class="crumbs"><a href="#/">Dashboard</a> / <a href="#/stage/1">Stage 1</a> / Final exam</div><div class="eyebrow">Stage assessment</div><h1>Stage 1 Comprehensive Examination</h1>
         <p>The final exam combines everything in Stage 1: conceptual questions, Python code interpretation, debugging tasks, data structures and algorithms problems, Git and command-line exercises, HTTP and API scenarios, software design questions and practical coding assignments.</p>
-        <div class="lock-note">🔒 ${allDone ? 'The final exam is being written and will be published with the last content batch.' : `Locked until all ${modules.length} modules are complete (${ss.modulesComplete}/${modules.length} done).`}</div>
+        <div class="lock-note">🔒 ${allDone ? 'The final exam is being written and will be published with the last content batch.' : `Locked until every lesson is complete and all ${modules.length} part exams are passed (${ss.modulesComplete}/${modules.length} done).`}</div>
         <p class="muted small">Passing the exam is necessary but not sufficient: the final project must also be completed and reviewed against its acceptance criteria before Stage 1 counts as complete.</p>`);
       return;
     }
@@ -818,7 +844,7 @@
   function viewProject(pid) {
     const p = projectById[pid]; if (!p) return notFound();
     const r = projectRec(pid); const s = projectStats(p);
-    const prereq = (p.after || []).map((mid) => { const m = moduleById[mid]; const done = moduleStats(m).complete; return `<a href="#/module/${mid}" class="badge ${done ? 'ok' : ''}">${done ? '✓ ' : ''}M${m.num} ${esc(m.title)}</a>`; }).join(' ');
+    const prereq = (p.after || []).map((mid) => { const m = moduleById[mid]; const done = moduleStats(m).complete; return `<a href="#/exam/${mid}" class="badge ${done ? 'ok' : ''}">${done ? '✓ ' : ''}${esc(examTitle(mid))}</a>`; }).join(' ');
     let html = `<div class="crumbs"><a href="#/">Dashboard</a> / <a href="#/projects">Projects</a> / ${esc(p.label || '')}</div>
       <div class="eyebrow">${esc(p.label || 'Project')}</div><h1>${esc(p.title)}</h1>
       <p class="muted">${esc(p.tagline || '')}</p>
@@ -860,7 +886,7 @@
     const completed = allLessons.filter(lessonComplete);
     tab = tab || 'mistakes';
     let html = `<div class="crumbs"><a href="#/">Dashboard</a> / Revision Center</div><div class="eyebrow">Revision Center</div><h1>Review, reinforce, revisit</h1>
-      <p class="muted">Every incorrect answer from lesson quizzes and module exams is tracked here until you get it right. Weak areas are detected from your quiz scores and exam results.</p>
+      <p class="muted">Every incorrect answer from lesson quizzes and exams is tracked here until you get it right. Weak areas are detected from your quiz scores and exam results.</p>
       <div class="grid grid-4"><div class="card stat"><div class="num">${om.length}</div><div class="lbl">Open mistakes</div></div>
       <div class="card stat"><div class="num">${history.length}</div><div class="lbl">Mistakes cleared</div></div>
       <div class="card stat"><div class="num">${weak.length}</div><div class="lbl">Lessons to strengthen</div></div>
@@ -872,12 +898,12 @@
     const draw = (t) => {
       $$('.tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === t));
       if (t === 'mistakes') {
-        pane.innerHTML = om.length ? Object.entries(byLesson).map(([lid, items]) => { const l = lessonById[lid]; return `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${l ? esc(l.title) : 'Other'}</b>${l ? `<a class="small" href="#/lesson/${lid}">Revisit lesson →</a>` : ''}</div>${items.map(([k, m]) => `<div class="mistake"><div class="small muted">${m.source === 'exam' ? 'Module exam' : 'Lesson quiz'} · ${esc(m.qid)} · wrong ${m.count}× · last ${fmtDate(m.last)}</div><div class="mp" data-prompt="${esc(k)}">…</div></div>`).join('')}</div>`; }).join('') : '<div class="card empty">No open mistakes. Answers you get wrong in quizzes and exams will appear here.</div>';
+        pane.innerHTML = om.length ? Object.entries(byLesson).map(([lid, items]) => { const l = lessonById[lid]; return `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${l ? esc(l.title) : 'Other'}</b>${l ? `<a class="small" href="#/lesson/${lid}">Revisit lesson →</a>` : ''}</div>${items.map(([k, m]) => `<div class="mistake"><div class="small muted">${m.source === 'exam' ? 'Exam' : 'Lesson quiz'} · ${esc(m.qid)} · wrong ${m.count}× · last ${fmtDate(m.last)}</div><div class="mp" data-prompt="${esc(k)}">…</div></div>`).join('')}</div>`; }).join('') : '<div class="card empty">No open mistakes. Answers you get wrong in quizzes and exams will appear here.</div>';
         hydratePrompts(pane);
       } else if (t === 'weak') {
         pane.innerHTML = weak.length ? `<div class="card" style="padding:0">${weak.map((w) => `<a class="lesson-row" href="#/lesson/${w.lesson.id}"><span class="ln started">↺</span><span class="lt"><span class="t">${esc(w.lesson.title)}</span><span class="s">${esc(w.why)}</span></span></a>`).join('')}</div>` : '<div class="card empty">No weak concepts detected yet. Quiz scores below 90%, wrong exam answers and open mistakes will flag lessons here.</div>';
       } else if (t === 'done') {
-        pane.innerHTML = completed.length ? `<div class="card" style="padding:0">${completed.map((l) => `<a class="lesson-row" href="#/lesson/${l.id}"><span class="ln done">✓</span><span class="lt"><span class="t">${esc(l.title)}</span><span class="s">Module ${moduleById[l.module].num} · best quiz ${P.lessons[l.id].quiz.best}%</span></span></a>`).join('')}</div>` : '<div class="card empty">Completed lessons will be listed here so you can revisit them at any time.</div>';
+        pane.innerHTML = completed.length ? `<div class="card" style="padding:0">${completed.map((l) => `<a class="lesson-row" href="#/lesson/${l.id}"><span class="ln done">✓</span><span class="lt"><span class="t">${esc(l.title)}</span><span class="s">${esc(lessonPlace(l).label)} · best quiz ${P.lessons[l.id].quiz.best}%</span></span></a>`).join('')}</div>` : '<div class="card empty">Completed lessons will be listed here so you can revisit them at any time.</div>';
       } else {
         pane.innerHTML = history.length ? `<div class="card">${history.slice(0, 60).map(([k, m]) => `<div class="mistake"><div class="small muted">${lessonById[m.lesson] ? esc(lessonById[m.lesson].title) : ''} · ${esc(m.qid)} · was wrong ${m.count}× · cleared ${fmtDate(m.resolvedAt || m.last)}</div></div>`).join('')}</div>` : '<div class="card empty">Cleared mistakes will be listed here.</div>';
       }
@@ -990,7 +1016,7 @@
   function viewLockedStage(id) {
     const st = C.roadmap.find((s) => String(s.id) === String(id)); if (!st) return notFound();
     const tree = (st.topics || []).length ? `<h2>What this stage covers</h2><div class="card"><ol class="topic-tree">${st.topics.map((t) => `<li><b>${esc(t.title)}</b>${(t.children || []).length ? `<ul>${t.children.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</li>`).join('')}</ol></div>` : '';
-    render(`<div class="crumbs"><a href="#/">Dashboard</a> / Stage ${st.id}</div><h1>Stage ${st.id}: ${esc(st.title)}</h1><p class="muted">${esc(st.summary)}</p><div class="lock-note">🔒 Locked. Complete Stage 1 first: all modules, the final exam and all projects. Lessons for this stage are being written.</div>${tree}`);
+    render(`<div class="crumbs"><a href="#/">Dashboard</a> / Stage ${st.id}</div><h1>Stage ${st.id}: ${esc(st.title)}</h1><p class="muted">${esc(st.summary)}</p><div class="lock-note">🔒 Locked. Complete Stage 1 first: all lessons and part exams, the final exam and all projects. Lessons for this stage are being written.</div>${tree}`);
   }
   // main re-render replaces listeners attached to main; reset by cloning node when route changes
   window.addEventListener('hashchange', () => {
