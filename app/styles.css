@@ -385,3 +385,14 @@ a.lesson-row:hover { background: var(--surface-2); text-decoration: none; }
 .grid > .card + .card { margin-top: 0; }
 .lesson-row .lt .t, .lesson-row .lt .s { display: block; }
 .lesson-meta .badge { white-space: normal; }
+
+/* Stage 1 topic tree (sidebar + locked-stage outline) */
+.nav-mod .nav-count { flex: none; font-size: .7rem; color: var(--faint); font-variant-numeric: tabular-nums; }
+.nav-topic-child > summary { padding: 5px 8px; font-size: .85rem; }
+.nav-topic-child > summary .dot { margin: 0 2px; }
+.nav-sub .nav-sub { padding-left: 12px; }
+.nav-link.nav-exam { display: flex; align-items: center; gap: 8px; font-size: .86rem; }
+.nav-link.nav-exam .mod-num { flex: none; width: 22px; height: 22px; border-radius: 6px; display: inline-grid; place-items: center; font-size: .72rem; font-weight: 700; background: var(--surface-2); color: var(--muted); }
+.nav-link.nav-exam .mod-num.done { background: var(--ok-soft); color: var(--ok); }
+.topic-tree { margin: 0; padding-left: 22px; line-height: 1.7; }
+.topic-tree ul { margin: 2px 0 6px; padding-left: 18px; color: var(--muted); }

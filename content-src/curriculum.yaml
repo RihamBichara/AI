@@ -1,5 +1,6 @@
 # AI Engineering Academy — curriculum map.
-# Stages 2+ are the roadmap outline; edit titles freely. Only Stage 1 is implemented.
+# The roadmap follows Riham's 23-section AI Engineer Roadmap. Only Stage 1 is implemented.
+# Stage 1 lessons are shown by topic (stage1.topics); modules remain the exam units.
 
 academy:
   title: AI Engineering Academy
@@ -7,41 +8,457 @@ academy:
 
 roadmap:
   - id: 1
-    title: Programming & Software Engineering Foundations
-    summary: Python mastery plus the engineering habits every later stage relies on.
+    title: "Programming Fundamentals"
+    summary: "Python, Data Structures & Algorithms, Git & GitHub, Linux & Command Line, HTTP & Networking Fundamentals, REST APIs and more."
+    topics:
+      - title: "Python"
+        children: ["Variables & Data Types", "Functions & Modules", "OOP & Exception Handling", "List & Dictionary Comprehensions", "Iterators & Generators", "Decorators & Context Managers", "Asyncio & Concurrency", "Type Hints & Pydantic", "Virtual Environments & Packaging"]
+      - title: "Data Structures & Algorithms"
+      - title: "Git & GitHub"
+      - title: "Linux & Command Line"
+      - title: "HTTP & Networking Fundamentals"
+      - title: "REST APIs"
+      - title: "JSON, YAML & Serialization"
   - id: 2
-    title: Mathematics & Data Foundations for AI
-    summary: Linear algebra, probability, statistics, NumPy, pandas and data wrangling.
+    title: "Mathematics & ML Foundations"
+    summary: "Linear Algebra, Calculus, Probability & Statistics, Machine Learning Fundamentals, Deep Learning Fundamentals."
+    topics:
+      - title: "Linear Algebra"
+        children: ["Vectors & Matrices", "Dot Products", "Matrix Multiplication", "Eigenvalues & Eigenvectors"]
+      - title: "Calculus"
+        children: ["Derivatives", "Partial Derivatives", "Gradients", "Chain Rule"]
+      - title: "Probability & Statistics"
+        children: ["Probability Distributions", "Bayes' Theorem", "Mean & Variance", "Statistical Inference"]
+      - title: "Machine Learning Fundamentals"
+        children: ["Supervised & Unsupervised Learning", "Training & Testing", "Overfitting & Underfitting", "Loss Functions", "Model Evaluation"]
+      - title: "Deep Learning Fundamentals"
+        children: ["Neural Networks", "Backpropagation", "Gradient Descent", "Activation Functions"]
   - id: 3
-    title: Machine Learning Fundamentals
-    summary: Supervised and unsupervised learning, evaluation, scikit-learn, feature engineering.
+    title: "Data Engineering & Processing"
+    summary: "NumPy, Pandas, Data Cleaning, Data Transformation, Exploratory Data Analysis, SQL & PostgreSQL and more."
+    topics:
+      - title: "NumPy"
+      - title: "Pandas"
+      - title: "Data Cleaning"
+      - title: "Data Transformation"
+      - title: "Exploratory Data Analysis"
+      - title: "SQL & PostgreSQL"
+      - title: "JSON & JSONL"
+      - title: "CSV, XML & Parquet"
+      - title: "Data Pipelines"
+      - title: "Web Scraping"
+      - title: "Data Validation"
+      - title: "Dataset Preparation"
   - id: 4
-    title: Deep Learning
-    summary: Neural networks, backpropagation, PyTorch, CNNs, sequence models, transformers.
+    title: "Deep Learning & Neural Networks"
+    summary: "Perceptrons, Feedforward Neural Networks, Forward & Backpropagation, Loss Functions, Optimizers, CNNs & RNNs and more."
+    topics:
+      - title: "Perceptrons"
+      - title: "Feedforward Neural Networks"
+      - title: "Forward & Backpropagation"
+      - title: "Loss Functions"
+      - title: "Optimizers"
+      - title: "CNNs & RNNs"
+      - title: "LSTMs & GRUs"
+      - title: "Attention Mechanisms"
+      - title: "Transformer Architecture"
+      - title: "Embeddings"
+      - title: "Transfer Learning"
   - id: 5
-    title: Large Language Models & Prompt Engineering
-    summary: How LLMs work, tokenization, prompting, structured outputs, LLM APIs.
+    title: "Deep Learning Frameworks"
+    summary: "PyTorch, TensorFlow & Keras Basics, Hugging Face Ecosystem, CUDA Fundamentals."
+    topics:
+      - title: "PyTorch"
+        children: ["Tensors", "Autograd", "nn.Module", "DataLoaders", "Custom Training Loops", "GPU Training", "Model Checkpointing"]
+      - title: "TensorFlow & Keras Basics"
+      - title: "Hugging Face Ecosystem"
+        children: ["Transformers", "Datasets", "Tokenizers", "Accelerate"]
+      - title: "CUDA Fundamentals"
   - id: 6
-    title: Retrieval, Embeddings & Knowledge Systems
-    summary: Embeddings, vector databases, RAG pipelines, evaluation of retrieval.
+    title: "LLM Fundamentals"
+    summary: "What Are Large Language Models?, Transformer Architecture, Encoder & Decoder Models, GPT Architecture, BERT Architecture, Tokenization and more."
+    topics:
+      - title: "What Are Large Language Models?"
+      - title: "Transformer Architecture"
+      - title: "Encoder & Decoder Models"
+      - title: "GPT Architecture"
+      - title: "BERT Architecture"
+      - title: "Tokenization"
+      - title: "Vocabulary & Token IDs"
+      - title: "Context Windows"
+      - title: "Positional Encoding"
+      - title: "Self-Attention & Multi-Head Attention"
+      - title: "Pretraining & Post-Training"
+      - title: "Instruction Tuning"
+      - title: "RLHF & DPO"
+      - title: "Model Parameters"
+      - title: "Open-Source vs Proprietary Models"
   - id: 7
-    title: AI Agents & Tool Use
-    summary: Function calling, agent loops, planning, memory, multi-agent systems.
+    title: "LLM APIs & Model Integration"
+    summary: "OpenAI API, Anthropic API, Google Gemini API, Open-Weight Models, API Authentication, Streaming Responses and more."
+    topics:
+      - title: "OpenAI API"
+      - title: "Anthropic API"
+      - title: "Google Gemini API"
+      - title: "Open-Weight Models"
+      - title: "API Authentication"
+      - title: "Streaming Responses"
+      - title: "Structured Outputs"
+      - title: "Function & Tool Calling"
+      - title: "Multimodal APIs"
+      - title: "Error Handling & Retries"
+      - title: "Rate Limits"
+      - title: "Token Usage & Cost Tracking"
+      - title: "Model Routing & Fallbacks"
   - id: 8
-    title: Production AI Systems (LLMOps & Deployment)
-    summary: APIs with FastAPI, containers, cloud deployment, monitoring, cost and safety.
+    title: "Prompt & Context Engineering"
+    summary: "System & User Instructions, Few-Shot Prompting, Chain-of-Thought Concepts, Structured Prompting, Prompt Templates, Context Window Management and more."
+    topics:
+      - title: "System & User Instructions"
+      - title: "Few-Shot Prompting"
+      - title: "Chain-of-Thought Concepts"
+      - title: "Structured Prompting"
+      - title: "Prompt Templates"
+      - title: "Context Window Management"
+      - title: "Context Compression"
+      - title: "Context Selection & Retrieval"
+      - title: "Prompt Versioning"
+      - title: "Prompt Injection Defense"
+      - title: "Context Engineering"
+      - title: "Prompt Evaluation"
   - id: 9
-    title: Capstone & Portfolio
-    summary: An end-to-end AI product, documented and deployed.
+    title: "Embeddings & Vector Databases"
+    summary: "What Are Embeddings?, Dense & Sparse Embeddings, Embedding Models, Similarity Metrics, Cosine Similarity, Semantic Search and more."
+    topics:
+      - title: "What Are Embeddings?"
+      - title: "Dense & Sparse Embeddings"
+      - title: "Embedding Models"
+      - title: "Similarity Metrics"
+      - title: "Cosine Similarity"
+      - title: "Semantic Search"
+      - title: "Vector Indexing"
+      - title: "Approximate Nearest Neighbors"
+      - title: "Vector Databases"
+        children: ["Pinecone", "Qdrant", "Weaviate", "Milvus", "Chroma"]
+      - title: "Metadata Filtering"
+      - title: "Hybrid Search"
+  - id: 10
+    title: "Retrieval-Augmented Generation (RAG)"
+    summary: "RAG Architecture, Document Ingestion, Document Parsing, Text Chunking Strategies, Overlapping Chunks, Embedding Generation and more."
+    topics:
+      - title: "RAG Architecture"
+      - title: "Document Ingestion"
+      - title: "Document Parsing"
+      - title: "Text Chunking Strategies"
+      - title: "Overlapping Chunks"
+      - title: "Embedding Generation"
+      - title: "Vector Storage"
+      - title: "Query Transformation"
+      - title: "Retrieval Strategies"
+      - title: "Reranking"
+      - title: "Hybrid Retrieval"
+      - title: "Contextual Retrieval"
+      - title: "Parent-Child Retrieval"
+      - title: "Multi-Query Retrieval"
+      - title: "Graph RAG"
+      - title: "Agentic RAG"
+      - title: "RAG Evaluation"
+      - title: "Advanced RAG Optimization"
+  - id: 11
+    title: "AI Agents & Agentic Systems"
+    summary: "What Are AI Agents?, Agent Architecture, Reasoning & Planning, Tool Calling, Function Execution, Short-Term & Long-Term Memory and more."
+    topics:
+      - title: "What Are AI Agents?"
+      - title: "Agent Architecture"
+      - title: "Reasoning & Planning"
+      - title: "Tool Calling"
+      - title: "Function Execution"
+      - title: "Short-Term & Long-Term Memory"
+      - title: "Agent State Management"
+      - title: "Workflow Orchestration"
+      - title: "Single-Agent Systems"
+      - title: "Multi-Agent Systems"
+      - title: "Human-in-the-Loop"
+      - title: "Reflection & Self-Correction"
+      - title: "Planning & Execution Loops"
+      - title: "Agent Reliability"
+      - title: "Agent Evaluation"
+      - title: "Agent Security"
+  - id: 12
+    title: "AI Frameworks & Orchestration"
+    summary: "LangChain, LangGraph, LlamaIndex, Haystack, Semantic Kernel, Pydantic AI and more."
+    topics:
+      - title: "LangChain"
+      - title: "LangGraph"
+      - title: "LlamaIndex"
+      - title: "Haystack"
+      - title: "Semantic Kernel"
+      - title: "Pydantic AI"
+      - title: "DSPy"
+      - title: "CrewAI"
+      - title: "AutoGen"
+      - title: "Workflow Orchestration"
+      - title: "Framework Selection & Tradeoffs"
+  - id: 13
+    title: "Model Fine-Tuning & Adaptation"
+    summary: "Pretrained Models, Supervised Fine-Tuning (SFT), Parameter-Efficient Fine-Tuning, LoRA, QLoRA, PEFT and more."
+    topics:
+      - title: "Pretrained Models"
+      - title: "Supervised Fine-Tuning (SFT)"
+      - title: "Parameter-Efficient Fine-Tuning"
+      - title: "LoRA"
+      - title: "QLoRA"
+      - title: "PEFT"
+      - title: "Dataset Preparation"
+      - title: "Synthetic Data Generation"
+      - title: "Instruction Tuning"
+      - title: "DPO"
+      - title: "Fine-Tuning Evaluation"
+      - title: "When to Fine-Tune vs RAG"
+  - id: 14
+    title: "Multimodal AI Engineering"
+    summary: "Vision-Language Models, Image Understanding, OCR & Document Intelligence, Speech-to-Text, Text-to-Speech, Audio Understanding and more."
+    topics:
+      - title: "Vision-Language Models"
+      - title: "Image Understanding"
+      - title: "OCR & Document Intelligence"
+      - title: "Speech-to-Text"
+      - title: "Text-to-Speech"
+      - title: "Audio Understanding"
+      - title: "Video Understanding"
+      - title: "Multimodal Embeddings"
+      - title: "Image Generation Models"
+      - title: "Diffusion Models"
+      - title: "Multimodal RAG"
+  - id: 15
+    title: "AI Evaluation & Testing"
+    summary: "Why AI Evaluation Matters, Unit & Integration Testing, LLM-as-a-Judge, Golden Datasets, Evaluation Datasets, Model Accuracy and more."
+    topics:
+      - title: "Why AI Evaluation Matters"
+      - title: "Unit & Integration Testing"
+      - title: "LLM-as-a-Judge"
+      - title: "Golden Datasets"
+      - title: "Evaluation Datasets"
+      - title: "Model Accuracy"
+      - title: "Faithfulness & Groundedness"
+      - title: "Relevance & Context Precision"
+      - title: "Hallucination Detection"
+      - title: "RAG Evaluation"
+      - title: "Agent Evaluation"
+      - title: "Human Evaluation"
+      - title: "Regression Testing"
+      - title: "Online & Offline Evaluation"
+      - title: "Evals & Observability"
+  - id: 16
+    title: "AI Infrastructure & Inference Engineering"
+    summary: "LLM Inference Fundamentals, Prefill vs Decode, KV Cache Management, Continuous Batching, PagedAttention, Speculative Decoding and more."
+    topics:
+      - title: "LLM Inference Fundamentals"
+      - title: "Prefill vs Decode"
+      - title: "KV Cache Management"
+      - title: "Continuous Batching"
+      - title: "PagedAttention"
+      - title: "Speculative Decoding"
+      - title: "Quantization"
+      - title: "Model Pruning"
+      - title: "Knowledge Distillation"
+      - title: "Model Serving"
+      - title: "vLLM"
+      - title: "SGLang"
+      - title: "Ollama"
+      - title: "TensorRT-LLM"
+      - title: "GPU Memory Management"
+      - title: "Latency & Throughput Optimization"
+      - title: "Distributed Inference Basics"
+  - id: 17
+    title: "Backend Engineering for AI"
+    summary: "FastAPI, Flask, REST APIs, WebSockets & Streaming, Async Processing, Redis & Caching and more."
+    topics:
+      - title: "FastAPI"
+      - title: "Flask"
+      - title: "REST APIs"
+      - title: "WebSockets & Streaming"
+      - title: "Async Processing"
+      - title: "Redis & Caching"
+      - title: "PostgreSQL"
+      - title: "Background Jobs"
+      - title: "Message Queues"
+      - title: "Authentication & Authorization"
+      - title: "Rate Limiting"
+      - title: "API Security"
+      - title: "Microservices Basics"
+      - title: "AI Application Architecture"
+  - id: 18
+    title: "MLOps & LLMOps"
+    summary: "ML & LLM Lifecycle Management, Experiment Tracking, MLflow, Weights & Biases, Langfuse, LangSmith and more."
+    topics:
+      - title: "ML & LLM Lifecycle Management"
+      - title: "Experiment Tracking"
+      - title: "MLflow"
+      - title: "Weights & Biases"
+      - title: "Langfuse"
+      - title: "LangSmith"
+      - title: "Prompt Versioning"
+      - title: "Model Versioning"
+      - title: "Data Versioning (DVC)"
+      - title: "Tracing & Observability"
+      - title: "Cost Monitoring"
+      - title: "Model Monitoring"
+      - title: "CI/CD for AI Applications"
+      - title: "Automated Evaluation Pipelines"
+  - id: 19
+    title: "Cloud & DevOps"
+    summary: "AWS, Google Cloud & Vertex AI, Microsoft Azure AI, Docker, Kubernetes, GitHub Actions and more."
+    topics:
+      - title: "AWS"
+        children: ["S3", "EC2", "Lambda", "ECS & EKS", "SageMaker Basics"]
+      - title: "Google Cloud & Vertex AI"
+      - title: "Microsoft Azure AI"
+      - title: "Docker"
+      - title: "Kubernetes"
+      - title: "GitHub Actions"
+      - title: "CI/CD Pipelines"
+      - title: "Terraform"
+      - title: "GPU Cloud Infrastructure"
+      - title: "Deployment & Scaling"
+  - id: 20
+    title: "AI Security & Responsible AI"
+    summary: "Prompt Injection, Jailbreak Attacks, Data Leakage, Sensitive Data Protection, PII Detection & Redaction, Tool Execution Security and more."
+    topics:
+      - title: "Prompt Injection"
+      - title: "Jailbreak Attacks"
+      - title: "Data Leakage"
+      - title: "Sensitive Data Protection"
+      - title: "PII Detection & Redaction"
+      - title: "Tool Execution Security"
+      - title: "Sandboxed Execution"
+      - title: "Model Supply Chain Security"
+      - title: "Adversarial Attacks"
+      - title: "Bias & Fairness"
+      - title: "Explainability"
+      - title: "AI Governance"
+      - title: "Guardrails & Content Safety"
+  - id: 21
+    title: "AI System Design & Architecture"
+    summary: "Designing Scalable AI Applications, RAG System Design, Agent System Design, Model Routing Architecture, Multi-Tenant AI Systems, Caching Strategies and more."
+    topics:
+      - title: "Designing Scalable AI Applications"
+      - title: "RAG System Design"
+      - title: "Agent System Design"
+      - title: "Model Routing Architecture"
+      - title: "Multi-Tenant AI Systems"
+      - title: "Caching Strategies"
+      - title: "Database & Vector Storage Design"
+      - title: "Distributed Task Processing"
+      - title: "Fault Tolerance & Retries"
+      - title: "Cost Optimization"
+      - title: "Latency Optimization"
+      - title: "Horizontal Scaling"
+      - title: "Reliability & Availability"
+      - title: "AI Tradeoff Analysis"
+  - id: 22
+    title: "Build Real-World Projects"
+    summary: "AI-Powered Research Assistant, Document Intelligence Platform, Production-Ready RAG System, Multi-Agent Research System, AI Customer Support Agent, AI Coding Assistant and more."
+    topics:
+      - title: "AI-Powered Research Assistant"
+      - title: "Document Intelligence Platform"
+      - title: "Production-Ready RAG System"
+      - title: "Multi-Agent Research System"
+      - title: "AI Customer Support Agent"
+      - title: "AI Coding Assistant"
+      - title: "Multimodal AI Assistant"
+      - title: "AI Meeting Intelligence System"
+      - title: "Enterprise Knowledge Assistant"
+      - title: "AI Workflow Automation Platform"
+      - title: "Custom LLM Fine-Tuning Pipeline"
+      - title: "AI Model Evaluation Platform"
+      - title: "End-to-End Production AI SaaS"
+  - id: 23
+    title: "Career Preparation"
+    summary: "Build a Strong GitHub Portfolio, Create an AI Engineering Resume, Master Python & SQL Interviews, Learn ML & LLM Fundamentals, Practice AI System Design, Understand RAG & Agent Architectures and more."
+    topics:
+      - title: "Build a Strong GitHub Portfolio"
+      - title: "Create an AI Engineering Resume"
+      - title: "Master Python & SQL Interviews"
+      - title: "Learn ML & LLM Fundamentals"
+      - title: "Practice AI System Design"
+      - title: "Understand RAG & Agent Architectures"
+      - title: "Learn Inference Optimization"
+      - title: "Study Production AI Case Studies"
+      - title: "Contribute to Open Source"
+      - title: "Write Technical Articles"
+      - title: "Build in Public"
+      - title: "Apply for AI Engineer Roles"
 
 stage1:
   id: 1
-  title: Programming & Software Engineering Foundations
+  title: Programming Fundamentals
   objective: >-
     Go from understanding programming concepts academically to being a confident Python
     developer with strong software-engineering fundamentals, able to independently design,
     write, debug, test and maintain real-world applications.
   passMark: 80
+  topics:
+    - id: t-python
+      title: "Python"
+      children:
+        - id: t-python-variables
+          title: "Variables & Data Types"
+          lessons: [m01-l01, m01-l02, m01-l03, m01-l04, m01-l05, m01-l06, m01-l07, m01-l08, m01-l09, m01-l10, m01-l11, m01-l12, m01-l13, m01-l14, m01-l16]
+        - id: t-python-functions
+          title: "Functions & Modules"
+          lessons: [m02-l01, m02-l02, m02-l03, m02-l04, m02-l05, m02-l06, m02-l07, m02-l08, m02-l09, m02-l10, m02-l11, m02-l12, m02-l13, m02-l14, m02-l15, m02-l16, m02-l17]
+        - id: t-python-oop
+          title: "OOP & Exception Handling"
+          lessons: [m03-l01, m03-l02, m03-l03, m03-l04, m03-l05, m03-l06, m03-l07, m03-l08, m03-l09, m03-l10, m03-l11, m03-l12, m03-l13, m03-l14, m03-l15, m03-l16, m03-l17, m03-l18, m03-l19, m04-l08, m04-l09]
+        - id: t-python-comprehensions
+          title: "List & Dictionary Comprehensions"
+          lessons: [m01-l15]
+        - id: t-python-iterators
+          title: "Iterators & Generators"
+          lessons: [m04-l01, m04-l02, m04-l03]
+        - id: t-python-decorators
+          title: "Decorators & Context Managers"
+          lessons: [m04-l04, m04-l05, m04-l06, m04-l07]
+        - id: t-python-asyncio
+          title: "Asyncio & Concurrency"
+          lessons: [m05-l01, m05-l02, m05-l03, m05-l04, m05-l05, m05-l12, m05-l13, m05-l14, m05-l06, m05-l07, m05-l08, m05-l15, m05-l09, m05-l16, m05-l10, m05-l11]
+        - id: t-python-typing
+          title: "Type Hints & Pydantic"
+          lessons: [m04-l10, m04-l11, m04-l12, m04-l20, m04-l13]
+        - id: t-python-packaging
+          title: "Virtual Environments & Packaging"
+          lessons: [m06-l01, m06-l02, m06-l03, m06-l10, m06-l05, m06-l04, m06-l08, m06-l06, m06-l07, m06-l09]
+        - id: t-python-files
+          title: "Files, Logging, Debugging & Memory"
+          extra: true
+          lessons: [m04-l15, m04-l16, m04-l17, m04-l18]
+    - id: t-dsa
+      title: "Data Structures & Algorithms"
+      lessons: [m07-l01, m07-l02, m07-l03, m07-l04, m07-l05, m07-l06, m07-l07, m07-l08, m07-l09, m07-l10, m07-l11, m07-l12, m07-l13, m07-l14, m07-l15]
+    - id: t-git
+      title: "Git & GitHub"
+      lessons: [m08-l01, m08-l02, m08-l03, m08-l04, m08-l05, m08-l06, m08-l07, m08-l08, m08-l09, m08-l10, m08-l11, m08-l12]
+    - id: t-linux
+      title: "Linux & Command Line"
+      lessons: [m09-l01, m09-l02, m09-l03, m09-l04, m09-l05, m09-l06, m09-l07, m09-l08, m09-l12, m09-l09, m09-l10, m09-l11]
+    - id: t-http
+      title: "HTTP & Networking Fundamentals"
+      lessons: [m10-l01, m10-l02, m10-l03, m10-l04, m10-l05, m10-l06, m10-l07, m10-l16, m10-l17, m10-l18]
+    - id: t-rest
+      title: "REST APIs"
+      lessons: [m10-l08, m10-l09, m10-l10, m10-l11, m10-l12, m10-l13, m10-l14, m10-l15, m10-l19]
+    - id: t-serialization
+      title: "JSON, YAML & Serialization"
+      lessons: [m04-l14, m04-l19, m04-l21]
+    - id: t-cleancode
+      title: "Clean Code & Software Engineering Practices"
+      extra: true
+      lessons: [m11-l01, m11-l02, m11-l03, m11-l04, m11-l12, m11-l05, m11-l06, m11-l07, m11-l08, m11-l09, m11-l10, m11-l11, m11-l13]
+    - id: t-testing
+      title: "Software Testing with Python"
+      extra: true
+      lessons: [m12-l01, m12-l02, m12-l03, m12-l04, m12-l05, m12-l06, m12-l07, m12-l11, m12-l08, m12-l12, m12-l09, m12-l10, m12-l13]
   parts:
     - id: p1
       title: "Part 1 · Python Programming"

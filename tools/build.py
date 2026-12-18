@@ -353,6 +353,24 @@ def main() -> int:
             (OUT / "stage1" / f"{mid}.js").write_text(js, encoding="utf-8")
             print(f"  {mid}: {ready}/{len(module['lessons'])} lessons, exam={'yes' if bundle['exam'] else 'no'}")
 
+    # stage1.topics: the roadmap topic tree used for display; every lesson must appear exactly once
+    if stage.get("topics"):
+        placed = []
+        def walk(ts):
+            for t in ts:
+                placed.extend(t.get("lessons", []))
+                walk(t.get("children", []))
+        walk(stage["topics"])
+        known = [l["id"] for m in stage["modules"] for l in m["lessons"]]
+        dup = sorted({x for x in placed if placed.count(x) > 1})
+        missing = sorted(set(known) - set(placed))
+        unknown = sorted(set(placed) - set(known))
+        for label, items in (("duplicated", dup), ("missing", missing), ("unknown", unknown)):
+            if items:
+                print(f"ERROR stage1.topics: {label} lessons: {', '.join(items)}"); errors += 1
+        if not (dup or missing or unknown):
+            print(f"  topics: {len(stage['topics'])} groups, {len(placed)} lessons placed")
+
     final_f = SRC / "stage1" / "final-exam.md"
     if final_f.exists():
         try:
